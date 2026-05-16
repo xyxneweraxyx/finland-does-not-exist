@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finland Does Not Exist</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #000;
+      color: #fff;
+      font-family: sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animations */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #7f1d1d;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.3;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 64rem;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      border: 1px solid #ef4444;
+      color: #f87171;
+      padding: 0.5rem 1rem;
+      letter-spacing: 0.4em;
+      font-size: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-size: 3.75rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    @media (min-width: 768px) { .hero-title { font-size: 6rem; } }
+    .hero-desc {
+      max-width: 48rem;
+      margin: 0 auto 2rem;
+      color: #d4d4d8;
+      font-size: 1.125rem;
+      line-height: 1.625;
+    }
+    @media (min-width: 768px) { .hero-desc { font-size: 1.5rem; } }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .btn-primary {
+      background: #dc2626;
+      color: #fff;
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 1rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: #b91c1c; }
+    .btn-secondary {
+      border: 1px solid #52525b;
+      color: #fff;
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 1rem;
+      transition: border-color 0.15s;
+    }
+    .btn-secondary:hover { border-color: #ef4444; }
+
+    /* ── SHARED ── */
+    .section-label {
+      color: #f87171;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-size: 3rem;
+      font-weight: 900;
+      margin-bottom: 1.5rem;
+    }
+    .section-center { text-align: center; margin-bottom: 4rem; }
+    .section-center p {
+      color: #a1a1aa;
+      max-width: 32rem;
+      margin: 0 auto;
+      font-size: 1.125rem;
+    }
+
+    /* ── MAP ── */
+    .map-section {
+      padding: 6rem 1.5rem;
+      border-bottom: 1px solid #27272a;
+      background: #09090b;
+    }
+    .map-inner {
+      max-width: 72rem;
+      margin: 0 auto;
+      display: grid;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (min-width: 768px) { .map-inner { grid-template-columns: 1fr 1fr; } }
+    .map-text p:first-of-type {
+      color: #a1a1aa;
+      font-size: 1.125rem;
+      line-height: 1.625;
+      margin-bottom: 1rem;
+    }
+    .map-text p:last-of-type {
+      color: #71717a;
+      line-height: 1.625;
+    }
+    .map-img-wrap {
+      border-radius: 1.5rem;
+      overflow: hidden;
+      border: 1px solid #27272a;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+    }
+    .map-img-wrap img { width: 100%; height: 450px; object-fit: cover; display: block; }
+
+    /* ── THEORIES ── */
+    .theories-section { padding: 6rem 1.5rem; }
+    .theories-grid {
+      max-width: 90rem;
+      margin: 0 auto;
+      display: grid;
+      gap: 2rem;
+    }
+    @media (min-width: 768px)  { .theories-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1280px) { .theories-grid { grid-template-columns: repeat(4, 1fr); } }
+    .theory-card {
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      transition: border-color 0.15s;
+    }
+    .theory-card:hover { border-color: #ef4444; }
+    .theory-num {
+      color: #ef4444;
+      font-size: 0.875rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .theory-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; }
+    .theory-text { color: #a1a1aa; line-height: 1.625; }
+
+    /* ── DOCUMENTS ── */
+    .docs-section {
+      padding: 6rem 1.5rem;
+      background: #09090b;
+      border-top: 1px solid #27272a;
+      border-bottom: 1px solid #27272a;
+    }
+    .docs-grid {
+      max-width: 90rem;
+      margin: 0 auto;
+      display: grid;
+      gap: 2rem;
+    }
+    @media (min-width: 768px) { .docs-grid { grid-template-columns: repeat(3, 1fr); } }
+    .doc-card {
+      background: #000;
+      border: 1px solid #27272a;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+    .doc-card:hover { border-color: #ef4444; }
+    .doc-card img { width: 100%; height: 18rem; object-fit: cover; display: block; }
+    .doc-card-body { padding: 1.5rem; }
+    .doc-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .doc-desc { color: #a1a1aa; line-height: 1.625; }
+
+    /* ── TIMELINE ── */
+    .timeline-section { padding: 6rem 1.5rem; }
+    .timeline-inner { max-width: 64rem; margin: 0 auto; }
+    .timeline-items { display: flex; flex-direction: column; gap: 2rem; }
+    .timeline-item {
+      border-left: 4px solid #ef4444;
+      padding: 0.5rem 0 0.5rem 1.5rem;
+    }
+    .timeline-year { color: #f87171; font-weight: 900; font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .timeline-text { color: #a1a1aa; font-size: 1.125rem; }
+
+    /* ── TESTIMONIES ── */
+    .testimonies-section {
+      padding: 6rem 1.5rem;
+      background: #09090b;
+      border-top: 1px solid #27272a;
+      border-bottom: 1px solid #27272a;
+    }
+    .testimonies-grid {
+      max-width: 72rem;
+      margin: 0 auto;
+      display: grid;
+      gap: 2rem;
+    }
+    @media (min-width: 768px) { .testimonies-grid { grid-template-columns: repeat(3, 1fr); } }
+    .testimony-card {
+      background: #000;
+      border: 1px solid #27272a;
+      border-radius: 1.5rem;
+      padding: 2rem;
+    }
+    .testimony-quote-mark { font-size: 3rem; color: #ef4444; margin-bottom: 1rem; line-height: 1; }
+    .testimony-quote {
+      color: #d4d4d8;
+      font-size: 1.125rem;
+      line-height: 1.625;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .testimony-name {
+      color: #f87171;
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-size: 0.875rem;
+    }
+
+    /* ── COMMUNITY ── */
+    .community-section { padding: 6rem 1.5rem; }
+    .community-inner { max-width: 64rem; margin: 0 auto; }
+    .community-items { display: flex; flex-direction: column; gap: 1.5rem; }
+    .community-item {
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      transition: border-color 0.15s;
+    }
+    .community-item:hover { border-color: #ef4444; }
+    .community-item p { color: #d4d4d8; font-size: 1.125rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid #27272a;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      background: #000;
+    }
+    .footer-inner { max-width: 56rem; margin: 0 auto; }
+    .footer-title {
+      font-size: 1.875rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .footer-desc { color: #71717a; line-height: 1.625; margin-bottom: 1.5rem; }
+    .footer-end { color: #ef4444; letter-spacing: 0.4em; text-transform: uppercase; font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img class="hero-bg" src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=1600&auto=format&fit=crop" alt="">
+    <div class="hero-content">
+      <div class="badge animate-pulse">CLASSIFIED PARODY ARCHIVE</div>
+      <h1 class="hero-title">Finland<br>Does Not Exist</h1>
+      <p class="hero-desc">A fictional conspiracy archive exploring one of the internet's most bizarre satirical theories. Everything on this website is presented as parody, alternate reality storytelling, and creative fiction.</p>
+      <div class="btn-row">
+        <a href="#theories" class="btn-primary">Explore Theories</a>
+        <a href="#documents" class="btn-secondary">View Leaks</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="map-section">
+    <div class="map-inner">
+      <div class="map-text">
+        <div class="section-label">Altered Cartography</div>
+        <h2 class="section-title">The World Map Without Finland</h2>
+        <p>Conspiracy forums often circulate edited maps allegedly proving that Finland was added later to official atlases.</p>
+        <p>This section presents fictional and satirical recreations inspired by internet myths and meme culture.</p>
+      </div>
+      <div class="map-img-wrap">
+        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1400&auto=format&fit=crop" alt="Map">
+      </div>
+    </div>
+  </section>
+
+  <!-- Theories -->
+  <section id="theories" class="theories-section">
+    <div class="section-center">
+      <div class="section-label">Internet Lore</div>
+      <h2 class="section-title">Popular Theories</h2>
+      <p>Collected from decades of internet jokes, conspiracy forums, parody blogs, and fictional storytelling communities.</p>
+    </div>
+    <div class="theories-grid">
+      <div class="theory-card">
+        <div class="theory-num">Theory 1</div>
+        <h3 class="theory-title">The Baltic Fishing Zone Theory</h3>
+        <p class="theory-text">According to anonymous internet posts from the early 2000s, the area known as Finland was invented as a secret fishing agreement between Cold War powers.</p>
+      </div>
+      <div class="theory-card">
+        <div class="theory-num">Theory 2</div>
+        <h3 class="theory-title">The Japanese Railway Theory</h3>
+        <p class="theory-text">One fictional theory claims Japan funded a fake northern country to hide a trans-Siberian seafood transportation network.</p>
+      </div>
+      <div class="theory-card">
+        <div class="theory-num">Theory 3</div>
+        <h3 class="theory-title">The Glitch-On-The-Map Theory</h3>
+        <p class="theory-text">Some online conspiracy communities joke that old digital maps accidentally generated Finland and governments simply kept using the mistake.</p>
+      </div>
+      <div class="theory-card">
+        <div class="theory-num">Theory 4</div>
+        <h3 class="theory-title">The Silent Border Theory</h3>
+        <p class="theory-text">Supposed witnesses claim road signs become increasingly vague the closer travelers get to the Finnish border.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Documents -->
+  <section id="documents" class="docs-section">
+    <div class="section-center">
+      <div class="section-label">Fabricated Evidence</div>
+      <h2 class="section-title">Alleged Leaks &amp; Documents</h2>
+      <p>Fictional props and parody recreations designed to imitate "classified" materials.</p>
+    </div>
+    <div class="docs-grid">
+      <div class="doc-card">
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="doc-card-body">
+          <h3 class="doc-title">Translated Japanese Memo (FAKE)</h3>
+          <p class="doc-desc">A fictional translated memo allegedly discussing hidden Arctic logistics routes.</p>
+        </div>
+      </div>
+      <div class="doc-card">
+        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="doc-card-body">
+          <h3 class="doc-title">Redacted Northern Treaty</h3>
+          <p class="doc-desc">A heavily redacted mock agreement supposedly signed in secret during the Cold War.</p>
+        </div>
+      </div>
+      <div class="doc-card">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1200&auto=format&fit=crop" alt="">
+        <div class="doc-card-body">
+          <h3 class="doc-title">Counterfeit Finnish Identification</h3>
+          <p class="doc-desc">A parody identification card used as fictional evidence by online conspiracy communities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="timeline-section">
+    <div class="timeline-inner">
+      <div class="section-center">
+        <div class="section-label">Timeline</div>
+        <h2 class="section-title">The Fictional Cover-Up</h2>
+      </div>
+      <div class="timeline-items">
+        <div class="timeline-item">
+          <div class="timeline-year">1947</div>
+          <p class="timeline-text">Supposed secret Arctic negotiations begin after WWII.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1961</div>
+          <p class="timeline-text">Conspiracy forums claim map publishers quietly altered northern European borders.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1989</div>
+          <p class="timeline-text">Anonymous sailors allegedly report restricted waters in the Baltic region.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2001</div>
+          <p class="timeline-text">The meme theory spreads rapidly across online communities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonies -->
+  <section class="testimonies-section">
+    <div class="section-center">
+      <div class="section-label">Witness Reports</div>
+      <h2 class="section-title">Anonymous Testimonies</h2>
+    </div>
+    <div class="testimonies-grid">
+      <div class="testimony-card">
+        <div class="testimony-quote-mark">"</div>
+        <p class="testimony-quote">I drove north for six hours. Every GPS device started looping. Then suddenly I was back where I started.</p>
+        <div class="testimony-name">Mikael R.</div>
+      </div>
+      <div class="testimony-card">
+        <div class="testimony-quote-mark">"</div>
+        <p class="testimony-quote">Flight routes over the region were always marked as restricted. Nobody ever explained why.</p>
+        <div class="testimony-name">Anonymous Cargo Pilot</div>
+      </div>
+      <div class="testimony-card">
+        <div class="testimony-quote-mark">"</div>
+        <p class="testimony-quote">My grandfather worked at sea and claimed there was nothing there except fog and military patrols.</p>
+        <div class="testimony-name">Forum User: IceWatcher88</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community -->
+  <section class="community-section">
+    <div class="community-inner">
+      <div class="section-center">
+        <div class="section-label">Community Feed</div>
+        <h2 class="section-title">Public Reactions</h2>
+      </div>
+      <div class="community-items">
+        <div class="community-item">
+          <p>@ArcticObserver: Explain why satellite imagery always looks suspiciously blurry.</p>
+        </div>
+        <div class="community-item">
+          <p>@NorthernSignal: My maps from 1982 don't match current borders.</p>
+        </div>
+        <div class="community-item">
+          <p>@SeaRouteWatcher: Every shipping route avoids the same coordinates.</p>
+        </div>
+        <div class="community-item">
+          <p>@PixelHistorian: This theory started as a joke… right?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <h3 class="footer-title">Archive Closed</h3>
+      <p class="footer-desc">This website is a fictional parody project inspired by internet meme culture and conspiracy storytelling. It is not intended to present false claims as factual information.</p>
+      <div class="footer-end">END TRANSMISSION</div>
+    </div>
+  </footer>
+
+</body>
+</html>
